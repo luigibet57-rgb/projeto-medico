@@ -1,13 +1,303 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>exemplo01</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Carlos Medina | Cardiologia e Performance Humana</title>
+<meta name="description" content="Atendimento médico especializado com foco em longevidade e saúde integral. Agende sua consulta com o Dr. Carlos Medina.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #172624;
+    --ink-soft: #3d514e;
+    --cream: #FAF7F2;
+    --cream-dim: #F1ECE3;
+    --pine: #1F4741;
+    --pine-deep: #14302B;
+    --rose: #B5595F;
+    --rose-soft: #E7C9C6;
+    --sage: #DCE5DE;
+    --line: rgba(23,38,36,0.12);
+    --radius: 14px;
+    --maxw: 1120px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  
+  .eyebrow{
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--pine);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:""; width:16px; height:1px; background:var(--pine);
+  }
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,247,242,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:18px; padding-bottom:18px;
+  }
+  .brand{ font-family:'Fraunces',serif; font-weight:600; font-size:20px; }
+  .nav-links{ display:flex; align-items:center; gap:32px; }
+  .nav-links a{ font-size:14.5px; font-weight:600; color:var(--ink-soft); }
+  .nav-links a:hover{ color:var(--pine); }
+
+  /* BUTTONS */
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 24px; border-radius:100px;
+    font-weight:700; font-size:14.5px;
+    cursor:pointer; transition:all .2s ease;
+  }
+  .btn-primary{ background:var(--pine); color:var(--cream); border:none; box-shadow:0 6px 20px rgba(31,71,65,0.2); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 8px 24px rgba(31,71,65,0.3); }
+  .btn-ghost{ border:1.5px solid var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--pine); color:var(--pine); }
+
+  /* HERO */
+  .hero{ padding:100px 0 80px; text-align:center; }
+  .hero-content{ max-width:800px; margin:0 auto; }
+  .hero h1{ font-size:clamp(38px, 5vw, 64px); line-height:1.05; margin:20px 0 24px; }
+  .hero h1 em{ font-style:normal; color:var(--pine); }
+  .hero p.lead{ font-size:18px; color:var(--ink-soft); margin-bottom:36px; max-width:600px; margin-left:auto; margin-right:auto; }
+  .hero-btns{ display:flex; gap:16px; justify-content:center; }
+
+  /* FEATURES */
+  .features{ padding:80px 0; background:var(--cream-dim); }
+  .features-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:32px; }
+  .feat-card{ padding:32px; background:white; border-radius:var(--radius); border:1px solid var(--line); }
+  .feat-card svg{ color:var(--rose); margin-bottom:20px; }
+  .feat-card h3{ font-size:20px; margin-bottom:12px; }
+  .feat-card p{ font-size:14.5px; color:var(--ink-soft); line-height:1.6; }
+
+  /* SERVICES */
+  section{ padding:100px 0; }
+  .section-head{ max-width:600px; margin-bottom:56px; }
+  .section-head h2{ font-size:clamp(28px, 4vw, 40px); margin-top:16px; }
+  
+  .services-list{ display:grid; grid-template-columns: 1fr 1fr; gap:24px; }
+  .svc-item{ 
+    display:flex; align-items:center; justify-content:space-between;
+    padding:32px; background:white; border:1px solid var(--line); border-radius:var(--radius);
+    transition: border-color .3s ease;
+  }
+  .svc-item:hover{ border-color:var(--pine); }
+  .svc-info h3{ font-size:22px; }
+  .svc-info p{ color:var(--ink-soft); font-size:14px; margin-top:4px; }
+  .svc-arrow{ width:40px; height:40px; border-radius:50%; background:var(--sage); display:flex; align-items:center; justify-content:center; color:var(--pine); }
+
+  /* ABOUT */
+  .about-grid{ display:grid; grid-template-columns: 1fr 1.2fr; gap:64px; align-items:center; }
+  .about-img{ 
+    background:var(--sage); border-radius:var(--radius); aspect-ratio: 4/5; 
+    overflow:hidden; position:relative;
+  }
+  .about-img img{ width:100%; height:100%; object-fit:cover; }
+  .about-content h2{ font-size:36px; margin:16px 0 24px; }
+  .about-content p{ font-size:16px; color:var(--ink-soft); margin-bottom:20px; }
+
+  /* CTA BOX */
+  .cta-section{ padding-bottom:100px; }
+  .cta-box{ 
+    background:var(--pine-deep); color:var(--cream); border-radius:24px; padding:64px;
+    display:flex; justify-content:space-between; align-items:center; gap:40px;
+  }
+  .cta-text h2{ color:white; font-size:36px; }
+  .cta-text p{ color:rgba(250,247,242,0.7); margin-top:12px; font-size:18px; }
+  .cta-box .btn-primary{ background:var(--rose); box-shadow: 0 8px 24px rgba(181,89,95,0.3); }
+
+  /* FOOTER */
+  footer{ padding:48px 0; border-top:1px solid var(--line); color:var(--ink-soft); font-size:14px; }
+  .footer-wrap{ display:flex; justify-content:space-between; align-items:center; }
+
+  /* ANIMATIONS */
+  .reveal{ opacity:0; transform:translateY(20px); transition:all .8s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (max-width: 860px) {
+    .features-grid, .services-list, .about-grid, .cta-box { grid-template-columns: 1fr; }
+    .nav-links{ display:none; }
+    .hero h1{ font-size:42px; }
+    .cta-box{ padding:40px 24px; text-align:center; flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">Dr. Carlos Medina</div>
+    <div class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Especialidades</a>
+      <a href="#contato">Localização</a>
+    </div>
+    <a href="https://wa.me/5551991985384" class="btn btn-primary">Agendar Consulta</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-content reveal">
+    <span class="eyebrow">Atendimento Humanizado & Excelência</span>
+    <h1>Saúde e <em>longevidade</em> com foco na sua melhor versão.</h1>
+    <p class="lead">Combinando tecnologia de ponta e medicina de precisão para cuidar do seu coração e da sua performance.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/5551991985384" class="btn btn-primary">Agendar agora</a>
+      <a href="#servicos" class="btn btn-ghost">Conhecer especialidades</a>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="wrap features-grid">
+    <div class="feat-card reveal">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <h3>Check-up Avançado</h3>
+      <p>Avaliação diagnóstica completa com os equipamentos mais modernos do mercado.</p>
+    </div>
+    <div class="feat-card reveal" style="transition-delay: 0.1s;">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+      <h3>Performance</h3>
+      <p>Protocolos exclusivos para atletas e pessoas que buscam otimizar a saúde física.</p>
+    </div>
+    <div class="feat-card reveal" style="transition-delay: 0.2s;">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+      <h3>Acompanhamento</h3>
+      <p>Suporte contínuo e plano terapêutico personalizado para o seu estilo de vida.</p>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Especialidades</span>
+      <h2>Como posso ajudar você</h2>
+    </div>
+    <div class="services-list">
+      <div class="svc-item reveal">
+        <div class="svc-info">
+          <h3>Cardiologia Clínica</h3>
+          <p>Prevenção e tratamento de doenças cardiovasculares.</p>
+        </div>
+        <div class="svc-arrow">→</div>
+      </div>
+      <div class="svc-item reveal">
+        <div class="svc-info">
+          <h3>Medicina Esportiva</h3>
+          <p>Avaliação para prática segura de exercícios físicos.</p>
+        </div>
+        <div class="svc-arrow">→</div>
+      </div>
+      <div class="svc-item reveal">
+        <div class="svc-info">
+          <h3>Exames Diagnósticos</h3>
+          <p>Ecocardiograma, Teste Ergométrico e MAPA.</p>
+        </div>
+        <div class="svc-arrow">→</div>
+      </div>
+      <div class="svc-item reveal">
+        <div class="svc-info">
+          <h3>Check-up Executivo</h3>
+          <p>Avaliação rápida e profunda para rotinas intensas.</p>
+        </div>
+        <div class="svc-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre" style="background: white;">
+  <div class="wrap about-grid">
+    <div class="about-img reveal">
+      <!-- Coloque a imagem do médico aqui -->
+      <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=800" alt="Dr. Carlos Medina">
+    </div>
+    <div class="about-content reveal">
+      <span class="eyebrow">Conheça o Doutor</span>
+      <h2>Dr. Carlos Medina</h2>
+      <p>Formado pela Universidade Federal com especialização em Cardiologia pelo InCor, o Dr. Carlos Medina dedica sua carreira a unir a medicina tradicional com o que há de mais novo em ciência da saúde.</p>
+      <p>Sua abordagem foca não apenas em tratar doenças, mas em construir as bases para uma vida longa, ativa e com vitalidade.</p>
+      <ul style="list-style:none; margin-top:24px;">
+        <li style="margin-bottom:12px; display:flex; align-items:center; gap:10px; font-weight:600;">
+          <span style="color:var(--pine);">✓</span> Membro da Sociedade Brasileira de Cardiologia
+        </li>
+        <li style="margin-bottom:12px; display:flex; align-items:center; gap:10px; font-weight:600;">
+          <span style="color:var(--pine);">✓</span> Especialista em Medicina do Exercício
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div class="cta-text">
+        <h2>Pronto para cuidar de você?</h2>
+        <p>Agende uma avaliação e dê o primeiro passo para uma vida mais saudável.</p>
+      </div>
+      <a href="https://wa.me/5551991985384" class="btn btn-primary" style="padding: 16px 40px; font-size: 16px;">
+        Agendar pelo WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-wrap">
+    <div>
+      <p><strong>Dr. Carlos Medina</strong> · CRM 123456</p>
+      <p style="margin-top:4px;">Av. Exemplo, 1000 - Sala 402, Porto Alegre/RS</p>
+    </div>
+    <div style="text-align:right;">
+      <p>© 2026 · Desenvolvido por Luigi Torres</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll Reveal Animation
+  const observerOptions = { threshold: 0.15 };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
 </html>
